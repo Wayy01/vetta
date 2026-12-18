@@ -2,7 +2,13 @@
   "name": "vetta",
   "private": true,
   "scripts": {
-    "start": "node server.mjs",
-    "dev": "node --watch server.mjs"
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --env-file-if-exists=.env --watch server.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

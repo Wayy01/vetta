@@ -1,5 +1,7 @@
 import { createServer } from "node:http";
-import { readFile, mkdir, appendFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+
+import { MongoClient } from "mongodb";
 
 const types = {
   html: "text/html",
@@ -9,8 +11,22 @@ const types = {
   webp: "image/webp",
   woff2: "font/woff2",
 };
-const directory = process.env.DATA_DIR || "data";
-await mkdir(directory, { recursive: true, mode: 0o700 });
+if (!process.env.MONGODB_URI) {
+  console.error("Set MONGODB_URI in the server environment or .env file.");
+  process.exit(1);
+}
+
+let trials;
+try {
+  const client = new MongoClient(process.env.MONGODB_URI, {
+    serverSelectionTimeoutMS: 5000,
+    timeoutMS: 10000,
+  });
+  trials = client.db().collection("trial_requests");
+} catch {
+  console.error("Invalid MongoDB configuration.");
+  process.exit(1);
+}
 
 createServer(async (req, res) => {
   function send(status, body = "", type = "text/plain") {
@@ -47,11 +63,18 @@ createServer(async (req, res) => {
         !["si", "no"].includes(experience)
       )
         return send(400);
-      await appendFile(
-        directory + "/requests.jsonl",
-        JSON.stringify({ name, phone, experience, created: new Date() }) + "\n",
-        { mode: 0o600 },
-      );
+      try {
+        const result = await trials.insertOne({
+          name,
+          phone,
+          experience,
+          created: new Date(),
+        });
+        if (!result.acknowledged) return send(503);
+      } catch {
+        console.error("Could not save trial request to MongoDB.");
+        return send(503);
+      }
       return send(201, '{"saved":true}', "application/json");
     }
     const file = path === "/" ? "index.html" : path.slice(1);

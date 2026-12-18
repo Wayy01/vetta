@@ -1,9 +1,11 @@
 # Vetta
 
-Run `npm start` with Node.js 22+ and open http://localhost:3000. No build or package installation is required. Set PORT to change the port.
+Use Node.js 22.12+ and run `npm ci`. Set `MONGODB_URI` in the server environment or copy `.env.example` to `.env` and edit the connection string. Include the database name in the URI. Keep credentials out of Git and browser code.
+
+Run `npm start` and open http://localhost:3000. Set PORT to change the port.
 
 The Italian site advertises a fictional 14-day simulated trading trial. It collects callback requests. It does not activate accounts, send notifications or execute trades.
 
-POST /api/trial accepts JSON containing name, phone and experience ("si" or "no"). Submissions are appended to data/requests.jsonl, excluded from Git and static routes. Set DATA_DIR to use a private persistent directory. Serve through the Node app only. A generic static server can expose saved requests.
+POST /api/trial accepts JSON containing name, phone and experience ("si" or "no"). MongoDB stores these fields and a created timestamp in the trial_requests collection. The server returns 201 after an acknowledged write and 503 on database failure. There is no local file fallback.
 
-Before collecting real leads, configure HTTPS, abuse protection, restricted storage, deletion procedures and the operator's complete privacy notice. Confirm trial terms and product claims with the operator.
+Before collecting real leads, configure HTTPS and MongoDB TLS, restrict database access, set up abuse protection and deletion procedures, and complete the operator's privacy notice. Confirm trial terms and product claims with the operator.
