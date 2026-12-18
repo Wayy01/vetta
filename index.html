@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vetta — Il trading, in automatico.</title>
+    <meta
+      name="description"
+      content="Prova Vetta per 14 giorni. Scopri il trading automatico con capitale virtuale, senza carta di credito."
+    />
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h17m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M5 19 19 5" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+    </svg>
+    <header id="inizio">
+      <div class="wrap bar">
+        <a class="logo" href="#inizio"
+          ><img src="assets/icon.svg" alt="" />Vetta</a
+        >
+        <nav id="links">
+          <a href="#come">Come funziona</a><a href="#vantaggi">Vantaggi</a
+          ><a href="#faq">FAQ</a>
+        </nav>
+        <button class="btn dark" data-start>
+          Prova gratis <svg viewBox="0 0 24 24"><use href="#arrow" /></svg>
+        </button>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="landscape" aria-hidden="true">
+          <img src="assets/vetta.webp" fetchpriority="high" alt="" />
+          <svg viewBox="0 0 1859 846" preserveAspectRatio="none">
+            <defs>
+              <path
+                id="trend"
+                pathLength="1"
+                d="M690 790l44-21 17 4 25-23 23 6 36-32 31 8 52-56 14 8 26-11 38-52 19 14 21-4 17 21 47-42 14 6 24-37 18 2 38-61 24 18 26-25 16 7 32-59 24 10 30-45 19 4 26-42 15 8 24-55 11 8 13-97"
+              />
+            </defs>
+            <g
+              class="plot"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              fill="none"
+            >
+              <use href="#trend" stroke="#fff9e9" stroke-width="9" />
+              <use href="#trend" stroke="#ed4824" stroke-width="4.5" />
+            </g>
+            <g id="nodes" fill="#ed4824" stroke="#fff9e9" stroke-width="5"></g>
+          </svg>
+        </div>
+        <div class="wrap copy">
+          <div class="eyebrow">
+            <span class="pulse"></span> Bot di trading automatico
+          </div>
+          <h1>Il trading,<br /><em>in automatico.</em></h1>
+          <p>
+            Vetta analizza i mercati ed esegue le operazioni per te, 24 ore su
+            24. Provalo gratis per 14 giorni con capitale virtuale.
+          </p>
+          <div class="actions">
+            <button class="btn" data-start>
+              Inizia gratis
+              <svg viewBox="0 0 24 24"><use href="#arrow" /></svg></button
+            ><button id="watch">
+              <svg viewBox="0 0 28 28">
+                <circle cx="14" cy="14" r="12" />
+                <path
+                  fill="currentColor"
+                  stroke="none"
+                  d="M11 8.8v10.4l8-5.2z"
+                /></svg
+              >Come funziona
+            </button>
+          </div>
+          <small
+            ><svg viewBox="0 0 24 24">
+              <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5" /></svg
+            >Nessuna carta di credito richiesta</small
+          >
+        </div>
+      </section>
+      <section class="benefits" id="vantaggi" aria-label="Vantaggi">
+        <div class="wrap">
+          <article>
+            <svg viewBox="0 0 48 48">
+              <path
+                d="M6 22A18 18 0 0 1 39 13l2 5m0-10v10H31M42 26A18 18 0 0 1 9 35l-2-5m0 10V30h10"
+              />
+              <path d="M26 12 16 26h7l-1 10 10-14h-7z" />
+            </svg>
+            <div>
+              <h3>100% automatico</h3>
+              <p>Il bot opera anche mentre dormi.</p>
+            </div>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48">
+              <path
+                d="M5 40h38M9 34v-9m10 9V20m10 14v-8m10 8V13M6 17l13-8 10 7L42 5m-8 0h8v8"
+              />
+            </svg>
+            <div>
+              <h3>Dati in tempo reale</h3>
+              <p>Segui ogni operazione del bot.</p>
+            </div>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48">
+              <path
+                d="M24 3q8 6 17 7v12q-1 14-17 23Q8 36 7 22V10q9-1 17-7zM16 23l6 6 11-12"
+              />
+            </svg>
+            <div>
+              <h3>Zero depositi</h3>
+              <p>Prova con denaro virtuale.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="come" class="wrap section">
+        <div>
+          <div class="eyebrow">Come funziona</div>
+          <h2>I primi passi<br /><em>con Vetta.</em></h2>
+          <button class="btn" data-start>
+            Prova per 14 giorni
+            <svg viewBox="0 0 24 24"><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <ol>
+          <li>
+            <h3>Richiedi l’accesso</h3>
+            <p>
+              Lascia il tuo nome e numero di telefono. Ti contatteremo per
+              attivare la prova gratuita.
+            </p>
+          </li>
+          <li>
+            <h3>Imposta i tuoi limiti</h3>
+            <p>
+              Scegli quanto capitale virtuale destinare a ogni operazione e
+              quando fermare il bot.
+            </p>
+          </li>
+          <li>
+            <h3>Osserva il bot al lavoro</h3>
+            <p>
+              Vetta analizza i prezzi e simula acquisti e vendite secondo le tue
+              regole. Puoi metterlo in pausa in qualsiasi momento.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section id="faq" class="wrap section">
+        <h2>Domande<br /><em>frequenti.</em></h2>
+        <div>
+          <details>
+            <summary>Quanto costa la prova?</summary>
+            <p>
+              La demo è gratuita per 14 giorni dall’attivazione. Alla scadenza
+              si interrompe senza addebiti automatici.
+            </p>
+          </details>
+          <details>
+            <summary>Devo avere esperienza?</summary>
+            <p>
+              No. Puoi iniziare con una simulazione e osservare come cambiano le
+              operazioni al variare delle impostazioni.
+            </p>
+          </details>
+          <details>
+            <summary>Il bot usa denaro reale?</summary>
+            <p>
+              Durante la prova il bot utilizza solo capitale virtuale. Non puoi
+              prelevare i guadagni simulati.
+            </p>
+          </details>
+          <details>
+            <summary>I rendimenti sono garantiti?</summary>
+            <p>
+              No. Le simulazioni non prevedono i risultati futuri. Con denaro
+              reale puoi perdere il capitale investito.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#inizio"
+          ><img src="assets/icon.svg" alt="" />Vetta</a
+        ><button id="privacy">Privacy</button>
+      </div>
+    </footer>
+    <aside id="trial-banner" aria-label="Prova gratuita" hidden>
+      <button data-start aria-haspopup="dialog" aria-controls="popup">
+        <svg class="summit" viewBox="0 0 106 76" aria-hidden="true">
+          <circle cx="65" cy="31" r="26" fill="#ff6036" stroke="none"/>
+          <path fill="var(--ink)" d="M3 63 32 28l10 10L63 14l39 49"/>
+          <path d="m18 63 24-25m-2 23 23-47-5 29 10-9 12 13M21 42l10-4 3 6 4-5M7 69h72m6 0h8"/>
+        </svg>
+        <span class="offer">
+          <strong>14 giorni gratis con Vetta</strong>
+          <span>Capitale virtuale, nessuna carta richiesta.</span>
+        </span>
+        <span class="btn">Inizia gratis <svg viewBox="0 0 24 24"><use href="#arrow" /></svg></span>
+      </button>
+      <button id="hide-banner" aria-label="Chiudi il banner">
+        <svg viewBox="0 0 24 24"><use href="#close" /></svg>
+      </button>
+    </aside>
+    <dialog id="popup" aria-labelledby="heading">
+      <button id="dismiss" aria-label="Chiudi">
+        <svg viewBox="0 0 24 24"><use href="#close" /></svg>
+      </button>
+      <div class="eyebrow">
+        <img src="assets/icon.svg" width="27" alt="" />Vetta
+      </div>
+      <h2 id="heading"></h2>
+      <form id="request">
+        <p>
+          Richiedi 14 giorni di prova gratuita. Ti chiameremo per attivare la
+          demo.
+        </p>
+        <label
+          >Nome e cognome<input
+            name="name"
+            autocomplete="name"
+            placeholder="Mario Rossi"
+            maxlength="100"
+            required
+        /></label>
+        <label
+          >Telefono<input
+            type="tel"
+            name="phone"
+            autocomplete="tel"
+            placeholder="+39 333 123 4567"
+            maxlength="30"
+            required
+        /></label>
+        <fieldset>
+          <legend>Hai esperienza negli investimenti?</legend>
+          <label
+            ><input
+              type="radio"
+              name="experience"
+              value="si"
+              required
+            />Sì</label
+          >
+          <label><input type="radio" name="experience" value="no" />No</label>
+        </fieldset>
+        <details class="info">
+          <summary>Come usiamo i tuoi dati</summary>
+          <p id="notice">
+            Vetta salva nome, telefono ed esperienza sul server per gestire la
+            richiesta e contattarti in merito alla prova. Non inviamo messaggi
+            promozionali.
+          </p>
+        </details>
+        <p role="alert"></p>
+        <button class="btn" type="submit">
+          Invia richiesta <svg viewBox="0 0 24 24"><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <div id="extra"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
